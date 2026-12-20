@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A Sudoku by Invari: four colours, ten lines, and progressive hints in German and English.">
+<title>Easy as the ABC Conjecture · Invari</title>
+<style>
+:root{color-scheme:light;--ink:#172b35;--muted:#52636d;--accent:#2852a0;--line:#dce4e8;--paper:#fff;--canvas:#f3f6f7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--canvas);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.6}
+[hidden]{display:none!important}
+main{width:min(960px,calc(100% - 32px));margin:0 auto;padding:24px 0 56px}
+header{padding:10px 0 22px}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.eyebrow{font-size:.78rem;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:0}
+.language{display:flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:999px;background:var(--paper)}
+button{font:inherit;cursor:pointer}
+.language button{border:0;border-radius:999px;background:transparent;padding:5px 13px;color:var(--muted);font-size:.9rem;font-weight:650}
+.language button[aria-pressed="true"]{background:var(--ink);color:white}
+h1{font-size:clamp(2rem,4.2vw,3rem);line-height:1.12;letter-spacing:-.035em;margin:24px 0 12px;max-width:820px}
+h2{font-size:1.35rem;line-height:1.3;margin:0 0 16px}
+p{margin:0 0 14px}
+p:last-child{margin-bottom:0}
+.byline{color:var(--muted);margin:0 0 18px;font-size:1rem}
+.intro{max-width:760px;font-size:1.04rem}
+.puzzle-layout{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 6px 24px #172b3505}
+figure{margin:0;padding:16px!important}
+figure svg{display:block;width:100%;height:auto;background:white}
+figcaption{text-align:center;color:var(--muted);font-size:.84rem;margin-top:12px}
+.rules ol{padding-left:23px;margin:0 0 20px}
+.rules li{padding-left:4px;margin:0 0 13px}
+.rules p{font-size:.94rem}
+.play-link{display:inline-block;background:var(--accent);color:white;font-weight:700;line-height:1.3;border-radius:10px;padding:12px 18px;text-decoration:none}
+.play-link:hover{background:#1b3d7e}
+.play-row{margin-top:20px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #bc820c;outline-offset:4px}
+.hints{margin-top:32px}
+.hint-heading{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:8px}
+.hint-heading h2{margin-bottom:0}
+.close-all{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:8px;padding:6px 11px;font-size:.86rem}
+.hint-intro{max-width:820px;color:var(--muted);font-size:.94rem;margin-bottom:22px}
+.hint-intro>div{margin-top:10px}
+details{border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+details.phase{margin-top:12px;overflow:hidden}
+summary{cursor:pointer;line-height:1.4}
+.phase>summary{padding:17px 19px;font-weight:700;font-size:1.02rem}
+.phase[open]>summary{border-bottom:1px solid var(--line);background:#edf2f6}
+.phase-body{padding:18px}
+.prerequisite{color:var(--muted);font-size:.9rem;margin-bottom:18px;border-left:3px solid var(--line);padding-left:13px}
+.level{margin-top:11px}
+.level>summary{padding:13px 15px;font-size:.95rem;font-weight:650}
+.level[open]>summary{border-bottom:1px solid var(--line)}
+.hint-body{padding:16px;font-size:.98rem;overflow-wrap:anywhere}
+footer{margin-top:26px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:.83rem}
+@media(max-width:760px){.puzzle-layout{grid-template-columns:1fr}.grid-card{max-width:590px;width:100%;margin-inline:auto}.rules.card{padding:22px}main{width:min(960px,calc(100% - 24px));padding-top:14px}h1{margin-top:20px}.phase-body{padding:12px}.phase>summary{padding:16px}.hint-heading{gap:10px}}
+@media print{body{background:white}main{width:100%;padding:0}.language,.close-all{display:none}.card{box-shadow:none}.puzzle-layout{grid-template-columns:1fr 1fr;gap:15px}.hints{break-before:page}details{break-inside:avoid}a{color:var(--ink)}.play-link{background:none;color:var(--ink);padding:0}footer{margin-top:16px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="topline"><p class="eyebrow">Sudoku · Invari</p><nav class="language" aria-label="Sprache / Language"><button type="button" data-language="de" aria-pressed="true">Deutsch</button><button type="button" data-language="en" aria-pressed="false">English</button></nav></div>
+<h1>Easy as the ABC Conjecture</h1>
+<p class="byline"><span data-lang="de">von Invari</span><span data-lang="en" hidden>by Invari</span></p>
+<div data-lang="de" class="intro"><p>Zehn Linien, vier Farben und keine vorgegebenen Ziffern. Entdecke die Primfamilie hinter jeder Farbe. Du brauchst kein Vorwissen über die abc-Vermutung; alle Regeln stehen unten. Viel Freude beim Lösen!</p></div>
+<div data-lang="en" class="intro" hidden><p>Ten lines, four colours, and no given digits. Discover the prime-factor family behind each colour. You do not need to know the abc conjecture; all the rules are below. Enjoy the puzzle!</p></div>
+</header>
+<section class="puzzle-layout" aria-label="Sudoku">
+<figure class="card grid-card">
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="55 100 920 920" role="img" aria-labelledby="puzzle-title puzzle-description">
+  <title id="puzzle-title">Easy as the ABC Conjecture</title>
+  <desc id="puzzle-description">Sudoku by Invari. Ten coloured lines, four colours, no given digits.</desc>
+  <rect x="55" y="100" width="920" height="920" fill="white"/>
+  <path d="M65,110 V1010 M65,110 H965" stroke="#475761" stroke-width="2.3" fill="none"/>
+  <path d="M165,110 V1010 M65,210 H965" stroke="#CDD5DA" stroke-width="0.7" fill="none"/>
+  <path d="M265,110 V1010 M65,310 H965" stroke="#CDD5DA" stroke-width="0.7" fill="none"/>
+  <path d="M365,110 V1010 M65,410 H965" stroke="#475761" stroke-width="2.3" fill="none"/>
+  <path d="M465,110 V1010 M65,510 H965" stroke="#CDD5DA" stroke-width="0.7" fill="none"/>
+  <path d="M565,110 V1010 M65,610 H965" stroke="#CDD5DA" stroke-width="0.7" fill="none"/>
+  <path d="M665,110 V1010 M65,710 H965" stroke="#475761" stroke-width="2.3" fill="none"/>
+  <path d="M765,110 V1010 M65,810 H965" stroke="#CDD5DA" stroke-width="0.7" fill="none"/>
+  <path d="M865,110 V1010 M65,910 H965" stroke="#CDD5DA" stroke-width="0.7" fill="none"/>
+  <path d="M965,110 V1010 M65,1010 H965" stroke="#475761" stroke-width="2.3" fill="none"/>
+  <path d="M629.0000,960.0000 L625.0000,910.0000 C629.0000,860.0000 629.0000,860.0000 665.0000,810.0000 L715.0000,760.0000" fill="none" stroke="#997500" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M705.1005,550.1005 L665.0000,610.0000 C605.1005,650.1005 605.1005,650.1005 565.0000,610.0000 C515.0000,560.0000 515.0000,560.0000 565.0000,510.0000 C615.0000,460.0000 615.0000,460.0000 565.0000,460.0000 C515.0000,460.0000 515.0000,460.0000 515.0000,410.0000 C529.0000,360.0000 529.0000,360.0000 525.0000,310.0000 L529.0000,260.0000" fill="none" stroke="#997500" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M515.0000,660.0000 L565.0000,660.0000 C624.8995,669.8995 624.8995,669.8995 665.0000,610.0000 C724.8995,569.8995 724.8995,569.8995 715.0000,610.0000 C715.0000,660.0000 715.0000,660.0000 765.0000,610.0000 C815.0000,560.0000 815.0000,560.0000 765.0000,510.0000 L715.0000,460.0000" fill="none" stroke="#2852A0" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M915.0000,460.0000 L865.0000,460.0000 C815.0000,460.0000 815.0000,460.0000 815.0000,410.0000 C815.0000,360.0000 815.0000,360.0000 815.0000,310.0000 C815.0000,260.0000 815.0000,260.0000 865.0000,260.0000 L915.0000,260.0000" fill="none" stroke="#2852A0" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M515.0000,760.0000 L565.0000,810.0000 C601.0000,860.0000 601.0000,860.0000 605.0000,910.0000 C601.0000,960.0000 601.0000,960.0000 665.0000,960.0000 L715.0000,960.0000" fill="none" stroke="#8B4BA6" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M415.0000,160.0000 L365.0000,210.0000 C315.0000,260.0000 315.0000,260.0000 365.0000,310.0000 C415.0000,360.0000 415.0000,360.0000 465.0000,360.0000 C501.0000,360.0000 501.0000,360.0000 505.0000,310.0000 L501.0000,260.0000" fill="none" stroke="#8B4BA6" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M315.0000,160.0000 L365.0000,210.0000 C415.0000,260.0000 415.0000,260.0000 415.0000,310.0000 C415.0000,360.0000 415.0000,360.0000 465.0000,410.0000 C515.0000,460.0000 515.0000,460.0000 465.0000,510.0000 L415.0000,560.0000" fill="none" stroke="#C33F4A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M115.0000,660.0000 L165.0000,660.0000 C215.0000,660.0000 215.0000,660.0000 265.0000,660.0000 C315.0000,660.0000 315.0000,660.0000 315.0000,710.0000 C315.0000,760.0000 315.0000,760.0000 315.0000,810.0000 L315.0000,860.0000" fill="none" stroke="#C33F4A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M215.0000,460.0000 L215.0000,510.0000 C215.0000,560.0000 215.0000,560.0000 265.0000,510.0000 C315.0000,460.0000 315.0000,460.0000 315.0000,510.0000 C315.0000,560.0000 315.0000,560.0000 315.0000,610.0000 L315.0000,642.0000" fill="none" stroke="#8B4BA6" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M715.0000,860.0000 L765.0000,810.0000 C815.0000,760.0000 815.0000,760.0000 865.0000,810.0000 C915.0000,860.0000 915.0000,860.0000 915.0000,810.0000 L915.0000,760.0000" fill="none" stroke="#8B4BA6" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M672.2320,599.1973 L665.0000,610.0000 L654.1768,617.2012" fill="none" stroke="white" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M676.6825,592.5495 L665.0000,610.0000 L648.7271,620.8271 L647.4987,621.6062" fill="none" stroke="#997500" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M355.8076,200.8076 L365.0000,210.0000 L374.1754,219.2093" fill="none" stroke="white" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M350.1508,195.1508 L365.0000,210.0000 L378.5500,223.6000 L379.8039,224.8944" fill="none" stroke="#C33F4A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M629.0000,960.0000 L627.8969,946.2114" fill="none" stroke="white" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M629.0000,960.0000 L627.2590,938.2369" fill="none" stroke="#997500" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M416.2236,342.9493 L416.3500,344.2000 L418.2000,352.4000 L421.2500,360.0000 L425.4785,367.0629" fill="none" stroke="white" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M415.4135,334.9335 L416.3500,344.2000 L418.2000,352.4000 L421.2500,360.0000 L425.8000,367.6000 L430.3606,373.4893" fill="none" stroke="#C33F4A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<figcaption><span data-lang="de">10 Linien · 4 Farben · Keine Vorgaben</span><span data-lang="en" hidden>10 lines · 4 colours · No given digits</span></figcaption>
+</figure>
+<section class="card rules">
+<div data-lang="de"><h2>Regeln</h2><ol><li>Jede Zeile, Spalte und 3×3-Box enthält die Ziffern 1–9 genau einmal.</li><li>Lies jede Linie von einem ihrer Enden und zerlege ihre gesamte Ziffernfolge in drei nichtleere Zahlen A|B|C. Es gilt A + B = C. Richtung und Zahlengrenzen sind nicht markiert; die Zahlen dürfen beliebig viele Stellen haben.</li><li>Keine Primzahl darf zwei der drei Zahlen teilen. Primzahlpotenzen sind erlaubt; die 1 hat keine Primfaktoren.</li><li>Wähle für jede Linie eine gültige Lesart. Gleichfarbige Linien müssen genau dieselbe Menge verschiedener Primfaktoren aus allen drei Zahlen zusammen verwenden. Diese Mengen sind zu finden. Verschiedene Farben dürfen Primfaktoren teilen oder sogar dieselbe Menge verwenden.</li></ol><p>Ziffern dürfen sich auf einer Linie wiederholen, soweit Sudoku es erlaubt. An Kreuzungen folgst du der Farbe; gemeinsam durchlaufene Zellen gehören zu beiden Linien.</p><p>Unabhängiges Regelbeispiel: 2 + 9 = 11 und 1 + 32 = 33 gehören beide zur Familie {2, 3, 11}. Diese Additionen sind keine zusätzlichen Hinweise für das Raster.</p><p class="play-row"><a class="play-link" href="https://sudokupad.app/ba63yhpp3a" target="_blank" rel="noopener">In SudokuPad spielen</a></p></div>
+<div data-lang="en" hidden><h2>Rules</h2><ol><li>Normal sudoku rules apply: each row, column and 3×3 box contains the digits 1–9 once each.</li><li>Read each line from either end and split its entire digit string into three non-empty numbers A|B|C, with A + B = C. The direction and the divisions are not marked. Numbers may have any positive number of digits.</li><li>No prime may divide more than one of these three numbers. Prime powers are allowed; 1 has no prime factors.</li><li>Choose one valid reading for each line so that lines of the same colour have exactly the same set of distinct prime factors across A, B and C combined. Deduce these sets. Different colours may share primes or even have identical sets.</li></ol><p>Digits may repeat on a line whenever sudoku permits. At crossings, follow the colour; any cell visited by two lines belongs to both.</p><p>Independent rule example: 2 + 9 = 11 and 1 + 32 = 33 both belong to the family {2, 3, 11}. These additions are not extra clues for the grid.</p><p class="play-row"><a class="play-link" href="https://sudokupad.app/y58n52nm29" target="_blank" rel="noopener">Play in SudokuPad</a></p></div>
+</section>
+</section>
+<section class="hints" aria-labelledby="hint-heading">
+<div class="hint-heading"><h2 id="hint-heading"><span data-lang="de">Hinweise</span><span data-lang="en" hidden>Hints</span></h2><button class="close-all" id="close-hints" type="button"><span data-lang="de">Alle Hinweise schließen</span><span data-lang="en" hidden>Close all hints</span></button></div>
+<div class="hint-intro">
+<div data-lang="de"><p>Öffne nur die Phase und Hinweisstufe, die du gerade brauchst.</p><p>Die Hinweise folgen einem möglichen logischen Lösungsweg. Wähle die Phase, die zu deinem Stand passt, und öffne jeweils zunächst Stufe 1. Stufe 2 erklärt mehr von der Idee; Stufe 3 nennt konkrete Ergebnisse. Spätere Phasen setzen die Ergebnisse der vorherigen voraus. r3c5 bedeutet Zeile 3, Spalte 5; die Boxen sind von links oben zeilenweise von 1 bis 9 nummeriert. Zahlenfolgen werden stets in der ausdrücklich genannten Pfadrichtung angegeben; dadurch entsteht keine zusätzliche Leserichtungsregel.</p></div>
+<div data-lang="en" hidden><p>Open only the phase and hint level you need.</p><p>These hints follow one possible logical solve. Choose the phase matching your progress and open level 1 first. Level 2 develops the idea; level 3 gives concrete results. Later phases assume the results of the earlier ones. r3c5 means row 3, column 5; boxes are numbered from 1 to 9 in reading order. Digit strings are always given in the explicitly stated path order; this does not add a reading-direction rule.</p></div>
+</div>
+<details class="phase"><summary><span data-lang="de">1. Ein Anfang im unteren Drittel</span><span data-lang="en" hidden>1. A start in the lower part of the grid</span></summary><div class="phase-body">
+<div data-lang="de" class="prerequisite"><p><strong>Voraussetzung für diese Phase:</strong> Leeres Raster.</p></div>
+<div data-lang="en" class="prerequisite" hidden><p><strong>Starting point for this phase:</strong> The empty grid.</p></div>
+<details class="level"><summary><span data-lang="de">Stufe 1 — Kleiner Anstoß</span><span data-lang="en" hidden>Level 1 — Gentle nudge</span></summary>
+<div data-lang="de" class="hint-body"><p>Beginne mit den kürzesten Linien. Welche Stellenlängen können die drei Zahlen auf einer Linie aus drei beziehungsweise vier Zellen haben? Besonders interessant ist die kurze violette Linie, die zwei Zellen mit der kurzen goldenen Linie gemeinsam hat.</p></div>
+<div data-lang="en" class="hint-body" hidden><p>Start with the shortest lines. How many digits can each of the three numbers have on a three-cell or four-cell line? Pay particular attention to the short violet line that shares two cells with the short gold line.</p></div>
+</details>
+<details class="level"><summary><span data-lang="de">Stufe 2 — Die Idee genauer</span><span data-lang="en" hidden>Level 2 — More of the reasoning</span></summary>
+<div data-lang="de" class="hint-body"><p>Vier Zellen erzwingen zwei einstellige Summanden und eine zweistellige Summe. Deren Zehnerziffer ist immer 1. Auf der violetten Linie von r7c5 nach r9c7 muss diese 1 deshalb in r8c6 oder r9c6 stehen. Was bedeutet das für den Rest von Spalte 6 und für die kurze goldene Linie?</p></div>
+<div data-lang="en" class="hint-body" hidden><p>Four cells force two single-digit addends and a two-digit total. The tens digit of that total is always 1. On the violet line from r7c5 to r9c7, that 1 must therefore be in r8c6 or r9c6. What does this tell you about the rest of column 6 and the short gold line?</p></div>
+</details>
+<details class="level"><summary><span data-lang="de">Stufe 3 — Konkreter nächster Schritt</span><span data-lang="en" hidden>Level 3 — Concrete next step</span></summary>
+<div data-lang="de" class="hint-body"><p>In Spalte 6 ist die 1 auf r8c6/r9c6 beschränkt. Beide Zellen liegen auf der kurzen goldenen Linie; diese enthält also eine 1 und muss die Addition 1+x=x+1 darstellen. Unter den Ziffern 1–9 besitzt nur die 6 zwei verschiedene Primfaktoren. Die beiden aufeinanderfolgenden Zahlen x und x+1 können deshalb insgesamt höchstens drei verschiedene Primzahlen beitragen. Gold verwendet höchstens drei Primzahlen, alle aus {2,3,5,7}. Welche dieser Primzahlen es sind, ist damit noch nicht entschieden.</p></div>
+<div data-lang="en" class="hint-body" hidden><p>Column 6 has its 1 locked into r8c6/r9c6. Both cells are on the short gold line, so that line contains a 1 and must represent 1+x=x+1. Of the digits 1–9, only 6 has two distinct prime factors. The consecutive numbers x and x+1 can therefore contribute at most three distinct primes in total. Gold uses at most three primes, all from {2,3,5,7}. This does not yet determine which primes they are.</p></div>
+</details>
+</div></details>
+<details class="phase"><summary><span data-lang="de">2. Die lange goldene Linie</span><span data-lang="en" hidden>2. The long gold line</span></summary><div class="phase-body">
+<div data-lang="de" class="prerequisite"><p><strong>Voraussetzung für diese Phase:</strong> Die 1 ist in Spalte 6 auf r8c6/r9c6 beschränkt; Gold besitzt höchstens drei Primfaktoren.</p></div>
+<div data-lang="en" class="prerequisite" hidden><p><strong>Starting point for this phase:</strong> The 1 in column 6 is restricted to r8c6/r9c6; Gold has at most three prime factors.</p></div>
+<details class="level"><summary><span data-lang="de">Stufe 1 — Kleiner Anstoß</span><span data-lang="en" hidden>Level 1 — Gentle nudge</span></summary>
+<div data-lang="de" class="hint-body"><p>Übertrage die Beschränkung der goldenen Primfamilie auf ihre lange Linie. Könnte dort eine der drei Zahlen 1 sein? Prüfe zuerst die Geometrie. Falls alle drei Zahlen größer als 1 sind: Wie viele eigene Primfaktoren braucht dann jede von ihnen?</p></div>
+<div data-lang="en" class="hint-body" hidden><p>Apply the restriction on the gold family to its long line. Could one of its three numbers be 1? Check the geometry first. If all three numbers are greater than 1, how many prime factors must each have to itself?</p></div>
+</details>
+<details class="level"><summary><span data-lang="de">Stufe 2 — Die Idee genauer</span><span data-lang="en" hidden>Level 2 — More of the reasoning</span></summary>
+<div data-lang="de" class="hint-body"><p>Auf sieben Zellen sind nur die Stellenprofile 1/3/3, 3/1/3 und 2/2/3 möglich. Eine 1 als mittlerer Summand läge auf r4c6 und wäre durch die gesperrte 1 ausgeschlossen. Eine 1 am Linienende würde zwei aufeinanderfolgende Dreisteller verlangen. Ohne die Ziffer 0 kann die Addition von 1 keinen Übertrag erzeugen; deshalb wiederholen dann die Pfadpositionen 2 und 5 eine Ziffer in Box 5. Alle drei Zahlen sind also größer als 1. Sie sind paarweise teilerfremd und müssen sich höchstens drei Primzahlen teilen: Jede Zahl ist eine Potenz genau einer Primzahl. Prüfe nun auch das Profil 2/2/3, bevor du nach zwei nahen Dreistellern suchst.</p></div>
+<div data-lang="en" class="hint-body" hidden><p>Seven cells allow only the digit-length patterns 1/3/3, 3/1/3 and 2/2/3. If 1 were the middle addend, it would occupy r4c6, where the locked 1 rules it out. If 1 were at an endpoint, the other numbers would be consecutive three-digit numbers. Adding 1 cannot carry without introducing a zero, so path positions 2 and 5 would repeat a digit in box 5. All three numbers are therefore greater than 1. They are pairwise coprime and share a supply of at most three primes: each number must be a power of a single prime. Now check the 2/2/3 pattern before looking for two nearby three-digit powers.</p></div>
+</details>
+<details class="level"><summary><span data-lang="de">Stufe 3 — Konkreter nächster Schritt</span><span data-lang="en" hidden>Level 3 — Concrete next step</span></summary>
+<div data-lang="de" class="hint-body"><p>Beim Profil 2/2/3 ist das Ergebnis höchstens 198; als erlaubte Primzahlpotenz kommen nur 125 und 128 infrage. Die 81 scheidet als Summand aus: Vorwärts liegen die beiden möglichen Einerstellen in Spalte 6; rückwärts wird eine durch Spalte 6 und die andere durch die Hunderter-1 des Ergebnisses in Spalte 5 gesperrt. Die übrigen Zweisteller sind 16,25,27,32,49,64. Selbst 64+49=113 ist zu klein.</p><p>Es bleiben zwei Dreisteller mit einstelliger Differenz. Unter 128,256,512; 243,729; 125,625; 343 liegen nur 125 und 128 so nahe beieinander. Die Addition ist 125+3=128. Die Sudoku-Häuser erlauben davon nur die Ziffernfolge 1253128 auf dem Pfad von r5c7 nach r2c5. Damit ist Gold={2,3,5}.</p></div>
+<div data-lang="en" class="hint-body" hidden><p>With the 2/2/3 pattern, the total is at most 198, so its only possible prime powers are 125 and 128. An addend of 81 is impossible: in the forward reading both possible units positions are in column 6; in the reverse reading, one is excluded by column 6 and the other by the total’s hundreds digit 1 in column 5. The remaining two-digit powers are 16,25,27,32,49,64. Even 64+49=113 is too small.</p><p>That leaves two three-digit powers with a single-digit difference. Among 128,256,512; 243,729; 125,625; 343, only 125 and 128 are close enough. The addition is 125+3=128. The Sudoku houses permit only the word 1253128 along the path from r5c7 to r2c5. Gold is therefore {2,3,5}.</p></div>
+</details>
+</div></details>
+<details class="phase"><summary><span data-lang="de">3. Die längere blaue Linie</span><span data-lang="en" hidden>3. The longer blue line</span></summary><div class="phase-body">
+<div data-lang="de" class="prerequisite"><p><strong>Voraussetzung für diese Phase:</strong> Die lange goldene Linie ist gelöst.</p></div>
+<div data-lang="en" class="prerequisite" hidden><p><strong>Starting point for this phase:</strong> The long gold line has been solved.</p></div>
+<details class="level"><summary><span data-lang="de">Stufe 1 — Kleiner Anstoß</span><span data-lang="en" hidden>Level 1 — Gentle nudge</span></summary>
+<div data-lang="de" class="hint-body"><p>Betrachte nach Gold die sechs Zellen der längeren blauen Linie. Die Stellenlängen sind hier besonders stark eingeschränkt. Nutze anschließend die vorhandenen Ziffern und die Sudoku-Häuser, bevor du Primfaktoren berechnest. Kann bei der Eineraddition ein Übertrag entstehen?</p></div>
+<div data-lang="en" class="hint-body" hidden><p>After Gold, look at the six cells of the longer blue line. Its digit-length pattern is particularly restricted. Then use the placed digits and Sudoku houses before doing any factorisation. Can the units addition produce a carry?</p></div>
+</details>
+<details class="level"><summary><span data-lang="de">Stufe 2 — Die Idee genauer</span><span data-lang="en" hidden>Level 2 — More of the reasoning</span></summary>
+<div data-lang="de" class="hint-body"><p>Schreibe den Pfad von r6c5 nach r4c7 als u,2,1,v,s,t. Alle drei Zahlen müssen zweistellig sein. Die Rückwärtsrichtung würde ts+v1=2u verlangen: Beide Summanden müssten mit 1 beginnen, aber ihre Zehnerzellen sehen bereits r5c7=1. Vorwärts gilt u2+1v=st. Ein Übertrag erzeugt entweder 0 oder eine zweite 1 in Spalte 7. Deshalb ist s=u+1 und t=v+2. Die Häuser lassen u=6 oder 7 zu; für v bleiben zunächst 3,5,7. Welche Zelle sieht beide möglichen Positionen der 7?</p></div>
+<div data-lang="en" class="hint-body" hidden><p>Write the path from r6c5 to r4c7 as u,2,1,v,s,t. All three numbers must have two digits. Reading backwards would require ts+v1=2u: both addends would have to start with 1, but their tens cells already see r5c7=1. Forwards, u2+1v=st. A carry would produce either a zero or a second 1 in column 7. Thus s=u+1 and t=v+2. The houses leave u=6 or 7, while v is initially one of 3,5,7. Which cell sees both possible positions of the 7?</p></div>
+</details>
+<details class="level"><summary><span data-lang="de">Stufe 3 — Konkreter nächster Schritt</span><span data-lang="en" hidden>Level 3 — Concrete next step</span></summary>
+<div data-lang="de" class="hint-body"><p>Die Zehnerzellen (u,s) sind (6,7) oder (7,8). Die Zelle v=r6c7 sieht beide und kann deshalb nicht 7 sein. Bei v=5 wäre t=7; die Häuser würden dann u=7 und s=8 erzwingen. Doch 72+15=87 ist nicht teilerfremd. Also ist v=3 und t=5. Es bleiben genau 62+13=75 mit Familie {2,3,5,13,31} oder 72+13=85 mit Familie {2,3,5,13,17}. Entscheide zwischen diesen beiden Möglichkeiten mithilfe der anderen blauen Linie.</p></div>
+<div data-lang="en" class="hint-body" hidden><p>The tens cells (u,s) are either (6,7) or (7,8). The cell v=r6c7 sees both, so it cannot be 7. If v were 5, then t would be 7, and the houses would force u=7 and s=8. But 72+15=87 is not coprime. Hence v=3 and t=5. Exactly two additions remain: 62+13=75, with family {2,3,5,13,31}, or 72+13=85, with family {2,3,5,13,17}. Use the other blue line to choose between them.</p></div>
+</details>
+</div></details>
+<details class="phase"><summary><span data-lang="de">4. Die zweite blaue Linie</span><span data-lang="en" hidden>4. The second blue line</span></summary><div class="phase-body">
+<div data-lang="de" class="prerequisite"><p><strong>Voraussetzung für diese Phase:</strong> Für die längere blaue Linie bleiben 62+13=75 und 72+13=85.</p></div>
+<div data-lang="en" class="prerequisite" hidden><p><strong>Starting point for this phase:</strong> The longer blue line has been reduced to 62+13=75 or 72+13=85.</p></div>
+<details class="level"><summary><span data-lang="de">Stufe 1 — Kleiner Anstoß</span><span data-lang="en" hidden>Level 1 — Gentle nudge</span></summary>
+<div data-lang="de" class="hint-body"><p>Die fünf Zellen der kürzeren blauen Linie liefern einen einstelligen Term und zwei zweistellige Terme. Die beiden großen Primzahlen ihrer Familie müssen in verschiedenen Zweistellern vorkommen. Suche gezielt den ebenfalls erforderlichen Faktor 5. Beachte dabei, dass eine der beiden noch möglichen Familien zusätzliche Sudoku-Ausschlüsse verursachen würde.</p></div>
+<div data-lang="en" class="hint-body" hidden><p>The shorter blue line has five cells, giving one single-digit term and two two-digit terms. Its two large primes must occur in different two-digit terms. Look specifically for the required factor 5. Also consider the extra Sudoku restrictions that one of the two remaining families would create.</p></div>
+</details>
+<details class="level"><summary><span data-lang="de">Stufe 2 — Die Idee genauer</span><span data-lang="en" hidden>Level 2 — More of the reasoning</span></summary>
+<div data-lang="de" class="hint-body"><p>Prüfe die Möglichkeit 72+13=85 auf der langen Linie. Sie würde r5c8=8 setzen. Zusammen mit r2c5=8 wäre dann die Ziffer 8 in jeder Zelle der kurzen blauen Linie ausgeschlossen. Ihre zweistelligen Zahlen mit Faktor 17 könnten nur noch 17,34,51 sein. Der Faktor 5 müsste durch den einstelligen Term 5 oder durch 65 eingebracht werden. Die 65 ist von allen drei 17-Trägern mehr als 9 entfernt; mit dem einstelligen Term 5 bleibt nur 34+5=39. Prüfe jetzt die beiden Pfadzellen in Zeile 4, und zwar für jede Richtung und Summandenreihenfolge.</p></div>
+<div data-lang="en" class="hint-body" hidden><p>Consider 72+13=85 on the long line. It would put 8 in r5c8. Together with r2c5=8, this would exclude the digit 8 from every cell of the short blue line. Its two-digit multiples of 17 could then only be 17,34,51. Factor 5 would have to come from the single-digit term 5 or from 65. But 65 is more than 9 away from each remaining multiple of 17; using the single-digit 5 leaves only 34+5=39. Now check the two path cells in row 4, allowing both reading directions and both orders of the addends.</p></div>
+</details>
+<details class="level"><summary><span data-lang="de">Stufe 3 — Konkreter nächster Schritt</span><span data-lang="en" hidden>Level 3 — Concrete next step</span></summary>
+<div data-lang="de" class="hint-body"><p>Jede Anordnung von 34+5=39 setzt in r4c9 oder r4c8 eine 3 oder 5. Beide Ziffern stehen aber bereits anderswo in Zeile 4. Damit fällt die Familie mit 17 weg.</p><p>Für {2,3,5,13,31} muss der Faktor 5 durch den einstelligen Term 5 oder durch 65 kommen. Die erste Möglichkeit führt nur zu 26+5=31, dem der Faktor 3 fehlt. Mit 65 bleibt 62+3=65. Nur die Ziffernfolge 62365 von r4c9 nach r2c9 erfüllt auch die Häuser. Die längere blaue Linie ist somit 621375; Blau={2,3,5,13,31}.</p></div>
+<div data-lang="en" class="hint-body" hidden><p>Every arrangement of 34+5=39 puts a 3 or 5 in r4c9 or r4c8. Both digits are already elsewhere in row 4, so the family containing 17 is impossible.</p><p>For {2,3,5,13,31}, factor 5 must come from the single-digit term 5 or from 65. The first option gives only 26+5=31, which lacks factor 3. Using 65 leaves 62+3=65. Only the word 62365 from r4c9 to r2c9 also satisfies the houses. The longer blue line is therefore 621375, and Blue={2,3,5,13,31}.</p></div>
+</details>
+</div></details>
+<details class="phase"><summary><span data-lang="de">5. Zurück zu den kurzen Linien</span><span data-lang="en" hidden>5. Back to the short lines</span></summary><div class="phase-body">
+<div data-lang="de" class="prerequisite"><p><strong>Voraussetzung für diese Phase:</strong> Die lange goldene und beide blauen Linien sind gelöst.</p></div>
+<div data-lang="en" class="prerequisite" hidden><p><strong>Starting point for this phase:</strong> The long gold line and both blue lines have been solved.</p></div>
+<details class="level"><summary><span data-lang="de">Stufe 1 — Kleiner Anstoß</span><span data-lang="en" hidden>Level 1 — Gentle nudge</span></summary>
+<div data-lang="de" class="hint-body"><p>Mit der bekannten goldenen Familie lässt sich die kurze goldene Linie weiter einschränken. Welche Information gibt sie an die violette Linie in denselben Zellen weiter? Übertrage diese auf die kurze violette Linie ganz rechts unten. Bei einem bestimmten Primfaktor ist besonders leicht zu erkennen, an welcher Ziffer eine Zahl enden muss.</p></div>
+<div data-lang="en" class="hint-body" hidden><p>The known gold family now restricts the short gold line further. What information does it pass to the violet line through their shared cells? Take that information to the short violet line at the bottom right. One prime factor gives a particularly useful restriction on a number’s last digit.</p></div>
+</details>
+<details class="level"><summary><span data-lang="de">Stufe 2 — Die Idee genauer</span><span data-lang="en" hidden>Level 2 — More of the reasoning</span></summary>
+<div data-lang="de" class="hint-body"><p>Die kurze goldene Linie muss 1+5=6 darstellen. Die 1 liegt weiterhin in r8c6/r9c6; ihr anderes Ende r7c7 kann wegen der blauen 5 in Spalte 7 nicht 5 sein. Daher sind r8c6/r9c6 das Paar {1,5}, und r7c7=6. Auf der violetten Linie ist diese innere 5 ein Summand: Violett benötigt also den Primfaktor 5. Auf der kurzen violetten Linie in Box 9 kann nur r7c8 die erforderliche Ziffer 5 enthalten. Wo muss dort nun die Zehner-1 stehen, und was bewirkt sie für das goldene Paar?</p></div>
+<div data-lang="en" class="hint-body" hidden><p>The short gold line must represent 1+5=6. Its 1 is still in r8c6/r9c6, and the other endpoint, r7c7, cannot be 5 because of the blue 5 in column 7. Thus r8c6/r9c6 form the pair {1,5}, and r7c7=6. On the violet line, this inner 5 is an addend, so Violet requires prime factor 5. On the short violet line in box 9, only r7c8 can contain the required digit 5. Where must its tens digit 1 go, and what does that do to the gold pair?</p></div>
+</details>
+<details class="level"><summary><span data-lang="de">Stufe 3 — Konkreter nächster Schritt</span><span data-lang="en" hidden>Level 3 — Concrete next step</span></summary>
+<div data-lang="de" class="hint-body"><p>Es folgen r7c8=5, r8c9=1 sowie r8c6=5 und r9c6=1. Die violette Linie von r7c5 nach r9c7 hat nun die Form u+5=1v. Spalte 5 lässt für u nur 7 oder 9 zu: 7+5=12 oder 9+5=14. Beide ergeben Violett={2,3,5,7}. Auch die kurze violette Linie in Box 9 hat nur diese beiden Additionen. Die Linien müssen verschiedene davon benutzen, weil ihre Ergebnis-Einer in derselben Box liegen. Welche Linie welche Addition erhält, bleibt vorerst offen. Die neue 1 in r8c9 liefert außerdem über Box 3 bereits r1c8=1.</p></div>
+<div data-lang="en" class="hint-body" hidden><p>This gives r7c8=5, r8c9=1, r8c6=5 and r9c6=1. The violet line from r7c5 to r9c7 now has the form u+5=1v. Column 5 leaves only u=7 or 9: either 7+5=12 or 9+5=14. Both give Violet={2,3,5,7}. The short violet line in box 9 also has only these two additions. The lines must use different ones because their totals’ units digits share a box. Leave which line uses which addition unresolved for now. The new 1 in r8c9 also gives r1c8=1 through box 3.</p></div>
+</details>
+</div></details>
+<details class="phase"><summary><span data-lang="de">6. Die längeren violetten Linien</span><span data-lang="en" hidden>6. The longer violet lines</span></summary><div class="phase-body">
+<div data-lang="de" class="prerequisite"><p><strong>Voraussetzung für diese Phase:</strong> Violett={2,3,5,7}; die beiden kurzen violetten Linien sind auf die komplementären Wörter 7512 und 9514 eingeschränkt.</p></div>
+<div data-lang="en" class="prerequisite" hidden><p><strong>Starting point for this phase:</strong> Violet={2,3,5,7}; the two short violet lines use the complementary words 7512 and 9514.</p></div>
+<details class="level"><summary><span data-lang="de">Stufe 1 — Kleiner Anstoß</span><span data-lang="en" hidden>Level 1 — Gentle nudge</span></summary>
+<div data-lang="de" class="hint-body"><p>Beginne mit der violetten Linie, die vollständig in Box 4 liegt. Ihre fünf Ziffern sind verschieden. Suche wieder die Zahl mit Faktor 5: An welcher Zelle könnte sie enden? Was bedeutet die Verschiedenheit der Ziffern für einen Übertrag? Nutze anschließend das, was diese Linie in Spalte 3 setzt, für die violette Linie im oberen Teil des Rasters.</p></div>
+<div data-lang="en" class="hint-body" hidden><p>Start with the violet line contained entirely in box 4. Its five digits are all different. Again, locate the number carrying factor 5: in which cell could it end? What does having different digits imply about a carry? Then use the digits this line places in column 3 on the violet line near the top of the grid.</p></div>
+</details>
+<details class="level"><summary><span data-lang="de">Stufe 2 — Die Idee genauer</span><span data-lang="en" hidden>Level 2 — More of the reasoning</span></summary>
+<div data-lang="de" class="hint-body"><p>Schreibe die Box-4-Linie in der Reihenfolge r4c2,r5c2,r4c3,r5c3,r6c3 als p,q,r,s,t. Keine der ersten vier Zellen kann 5 sein, also ist t=5. Prüfe beide Richtungen und die beiden möglichen Stellenprofile. Übrig bleibt p+qr=s5: Ein Übertrag gibt p+r=15 und s=q+1, also {p,r}={7,8}.</p><p>Zeile 4 lässt dann r4c1/r4c4={4,9}. In Box 4 bilden r6c1/r6c2 die 1 mit derjenigen dieser beiden Ziffern, die nicht auf r4c1 steht. Für r5c1/r5c2/r5c3 bleibt daher {2,3,6}. Darin müssen q und s aufeinanderfolgend sein. Welche Reihenfolge von p und r bleibt außerdem teilerfremd?</p></div>
+<div data-lang="en" class="hint-body" hidden><p>Write the box-4 line, in the order r4c2,r5c2,r4c3,r5c3,r6c3, as p,q,r,s,t. None of its first four cells can be 5, so t=5. Check both directions and the two possible digit-length patterns. The surviving form is p+qr=s5: a carry gives p+r=15 and s=q+1, hence {p,r}={7,8}.</p><p>Row 4 then leaves r4c1/r4c4={4,9}. In box 4, r6c1/r6c2 contain 1 and whichever of those two digits is not in r4c1. This leaves {2,3,6} for r5c1/r5c2/r5c3. Within that set, q and s must be consecutive. Which order of p and r also preserves coprimality?</p></div>
+</details>
+<details class="level"><summary><span data-lang="de">Stufe 3 — Konkreter nächster Schritt</span><span data-lang="en" hidden>Level 3 — Concrete next step</span></summary>
+<div data-lang="de" class="hint-body"><p>Es folgt q=2, s=3 und r5c1=6. Da 7+28=35 nicht teilerfremd ist, lautet die Box-4-Linie 82735, also 8+27=35.</p><p>Die obere violette Linie lautet jetzt u,v,w,2,8 von r1c4 nach r2c5. Der Faktor 5 muss vorkommen; für v=r2c3 sind durch die gerade gelöste Linie bereits 3 und 5 ausgeschlossen. Prüfe die vier Profile: u+vw=28 lässt 3+25=28 übrig; uv+w=28 scheitert an v≠5 beziehungsweise dem fremden Faktor 23; rückwärts erzwingt 8+2w=vu eine verbotene 3 auf v, und 82+w=vu enthält schon den fremden Faktor 41. Daher ist das Wort 32528.</p><p>Vergiss die gewöhnlichen Folgen nicht: Auf den kurzen violetten Linien kann keine Ziffer 3 stehen, obwohl ihre Familie den Primfaktor 3 enthält. Damit bleibt in Spalte 9 nur r9c9=3; anschließend folgt in Spalte 5 r8c5=3.</p></div>
+<div data-lang="en" class="hint-body" hidden><p>This gives q=2, s=3 and r5c1=6. Since 7+28=35 is not coprime, the box-4 line reads 82735, representing 8+27=35.</p><p>The upper violet line now reads u,v,w,2,8 from r1c4 to r2c5. Factor 5 must occur, while the line just solved excludes both 3 and 5 from v=r2c3. Check the four patterns: u+vw=28 leaves 3+25=28; uv+w=28 fails either because v cannot be 5 or because it introduces prime 23; backwards, 8+2w=vu forces a forbidden 3 into v, and 82+w=vu already contains forbidden prime 41. The word is therefore 32528.</p><p>Take the ordinary Sudoku consequences too: neither short violet line can contain a digit 3, even though its family contains prime factor 3. Column 9 therefore has only r9c9=3, after which column 5 gives r8c5=3.</p></div>
+</details>
+</div></details>
+<details class="phase"><summary><span data-lang="de">7. Die roten Linien</span><span data-lang="en" hidden>7. The red lines</span></summary><div class="phase-body">
+<div data-lang="de" class="prerequisite"><p><strong>Voraussetzung für diese Phase:</strong> Die langen violetten Linien sind gelöst; r1c8=1, r9c9=3 und r8c5=3 sind gesetzt.</p></div>
+<div data-lang="en" class="prerequisite" hidden><p><strong>Starting point for this phase:</strong> The long violet lines are solved; r1c8=1, r9c9=3 and r8c5=3 have been placed.</p></div>
+<details class="level"><summary><span data-lang="de">Stufe 1 — Kleiner Anstoß</span><span data-lang="en" hidden>Level 1 — Gentle nudge</span></summary>
+<div data-lang="de" class="hint-body"><p>Die rote Linie im oberen Teil hat bereits zwei bekannte mittlere Ziffern. Ihre Addition und ihre Primfamilie lassen sich bestimmen, ohne sofort alle Endziffern zuzuordnen. Behalte die beiden Möglichkeiten als gleich beziehungsweise verschieden markierte Zellgruppen bei. Die zweite rote Linie beginnt zudem mit einem bereits bekannten Paar aus Box 4.</p></div>
+<div data-lang="en" class="hint-body" hidden><p>The upper red line already has two known middle digits. You can determine its addition and prime family without immediately assigning its endpoint digits. Keep the two possibilities as linked groups of equal or different cells. The second red line also begins with a pair you already know from box 4.</p></div>
+</details>
+<details class="level"><summary><span data-lang="de">Stufe 2 — Die Idee genauer</span><span data-lang="en" hidden>Level 2 — More of the reasoning</span></summary>
+<div data-lang="de" class="hint-body"><p>Die obere rote Linie von r1c3 nach r5c4 hat nur die Wörter 41519 und 91514. Beide stellen 4+15=19 dar; Rot={2,3,5,19}. Markiere die beiden 4/9-Klassen mit α=r4c1 und β=r4c4. Dann sind r1c3=β, r2c4=1 und r5c4=α.</p><p>Die zweite rote Linie beginnt mit {1,β}, gefolgt von 5. Prüfe die Anfänge 415,915,145,195 mit der bekannten Familie. Achtung: 19596 erfüllt für sich genommen die Familienregel. Falls du es dort einsetzen würdest, wäre β=9 und damit r1c3=9; zugleich enthielte r7c3 ebenfalls eine 9. Genau dieser Spaltenkonflikt beseitigt die zusätzliche Möglichkeit.</p></div>
+<div data-lang="en" class="hint-body" hidden><p>The upper red line from r1c3 to r5c4 has only the words 41519 and 91514. Both represent 4+15=19, so Red={2,3,5,19}. Label the two 4/9 classes α=r4c1 and β=r4c4. Then r1c3=β, r2c4=1 and r5c4=α.</p><p>The second red line starts with {1,β}, followed by 5. Check the prefixes 415,915,145,195 against the known family. Be careful: 19596 satisfies the family rule on its own. If you placed it there, β would be 9, making r1c3=9, while r7c3 would also contain 9. That column clash eliminates the extra possibility.</p></div>
+</details>
+<details class="level"><summary><span data-lang="de">Stufe 3 — Konkreter nächster Schritt</span><span data-lang="en" hidden>Level 3 — Concrete next step</span></summary>
+<div data-lang="de" class="hint-body"><p>Auch die zweite rote Linie lautet 41519 oder 91514, gekoppelt an die erste. Somit sind r6c1=β, r6c2=1, r7c3=1 und r8c3=α. Die Klassen stehen jetzt auf α: r4c1,r5c4,r8c3 und β: r1c3,r4c4,r6c1. Noch ist nicht entschieden, welche Klasse 4 und welche 9 ist.</p><p>Nimm die Folgen mit: In Box 1 bleibt nur r3c1=1. Box 5 enthält bereits beide Klassen, also 4 und 9; ihre beiden anderen offenen Zellen sind {7,8}. Zeile 5 entscheidet r5c6=8 und r6c4=7. Die letzte Zelle von Zeile 5 ist dann r5c9=β.</p></div>
+<div data-lang="en" class="hint-body" hidden><p>The second red line also reads 41519 or 91514, linked to the first. Thus r6c1=β, r6c2=1, r7c3=1 and r8c3=α. The classes are now α: r4c1,r5c4,r8c3 and β: r1c3,r4c4,r6c1. Which class is 4 and which is 9 remains unresolved.</p><p>Take the consequences: box 1 leaves only r3c1=1. Box 5 already contains both classes, hence both 4 and 9; its two other open cells are {7,8}. Row 5 gives r5c6=8 and r6c4=7. The last cell of row 5 is then r5c9=β.</p></div>
+</details>
+</div></details>
+<details class="phase"><summary><span data-lang="de">8. Die letzte Verbindung</span><span data-lang="en" hidden>8. The final connection</span></summary><div class="phase-body">
+<div data-lang="de" class="prerequisite"><p><strong>Voraussetzung für diese Phase:</strong> Die roten 4/9-Klassen sind gekoppelt, r5c6=8 und r6c4=7 stehen fest; die kurzen violetten Linien bleiben komplementär.</p></div>
+<div data-lang="en" class="prerequisite" hidden><p><strong>Starting point for this phase:</strong> The red 4/9 classes are linked, r5c6=8 and r6c4=7 are fixed, and the short violet lines remain complementary.</p></div>
+<details class="level"><summary><span data-lang="de">Stufe 1 — Kleiner Anstoß</span><span data-lang="en" hidden>Level 1 — Gentle nudge</span></summary>
+<div data-lang="de" class="hint-body"><p>Vergleiche den unteren mittleren Block mit Spalte 5. Bestimme zuvor, welche drei Ziffern unten in Spalte 4 fehlen. Lassen sich zwei entfernte Zellen miteinander verbinden, obwohl die 4/9-Klassen noch keine festen Ziffern haben? Du kannst mit den verbleibenden Ziffernmengen oder mit den Haussummen 45 arbeiten.</p></div>
+<div data-lang="en" class="hint-body" hidden><p>Compare the bottom-middle box with column 5. First determine the three digits missing from the bottom of column 4. Can you link two distant cells even though the 4/9 classes are still unlabelled? You can use the remaining digit sets or the house totals of 45.</p></div>
+</details>
+<details class="level"><summary><span data-lang="de">Stufe 2 — Die Idee genauer</span><span data-lang="en" hidden>Level 2 — More of the reasoning</span></summary>
+<div data-lang="de" class="hint-body"><p>Unten in Spalte 4 fehlt {2,6,8}. In Box 8 bleibt daher {r7c5,r7c6,r9c5}={4,7,9}. Spalte 5 liefert zugleich {r1c5,r7c5,r9c5}={4,7,9}. Die Gruppen haben zwei Zellen gemeinsam: Also gilt X=r1c5=r7c6. Außerdem ist X≠β, weil r1c5 die β auf r1c3 sieht.</p><p>Diese Verbindung kann die beiden kurzen violetten Linien entscheiden. Untersuche ausdrücklich als Annahme, was passiert, wenn die Linie von r7c5 nach r9c7 mit 7 beginnt. Verfolge erst die andere violette Linie und die roten Klassen, dann die Möglichkeiten für X.</p></div>
+<div data-lang="en" class="hint-body" hidden><p>The bottom of column 4 is {2,6,8}. Box 8 therefore leaves {r7c5,r7c6,r9c5}={4,7,9}. Column 5 also gives {r1c5,r7c5,r9c5}={4,7,9}. These groups share two cells, so X=r1c5=r7c6. Also X≠β, because r1c5 sees the β in r1c3.</p><p>This link can decide the two short violet lines. As a temporary assumption, suppose the line from r7c5 to r9c7 starts with 7. Follow the consequences for the other violet line and the red classes before looking at X.</p></div>
+</details>
+<details class="level"><summary><span data-lang="de">Stufe 3 — Konkreter nächster Schritt</span><span data-lang="en" hidden>Level 3 — Concrete next step</span></summary>
+<div data-lang="de" class="hint-body"><p>Angenommen, die violette Linie von r7c5 nach r9c7 wäre 7512. Dann wäre die Linie von r8c7 nach r7c9 komplementär 9514. Die 9 auf r8c7 würde α=r8c3 zu 4 machen, also β=9. Damit ist X≠9; wegen der angenommenen 7 auf r7c5 ist X=r7c6 auch nicht 7. Also wäre X=4. Zugleich setzte die andere violette Linie aber r7c9=4: zwei 4en in Zeile 7.</p><p>Somit lauten die beiden Wörter 9514 beziehungsweise 7512. Das Restpaar in Box 8 ergibt anschließend r9c5=7, r7c6=4 und durch X auch r1c5=4. Damit sind β=9 und α=4. Für den verbleibenden Sudoku-Schluss beginne bei r7c4 und den oberen drei Zellen von Spalte 7. Nutze danach auch das vorbereitete 6/8-Paar r3c3/r9c3. Weitere Linienzerlegungen sind nicht nötig.</p></div>
+<div data-lang="en" class="hint-body" hidden><p>Suppose the violet line from r7c5 to r9c7 were 7512. Its complementary line from r8c7 to r7c9 would be 9514. The 9 in r8c7 would force α=r8c3 to be 4, so β=9. Hence X≠9; the assumed 7 in r7c5 also excludes 7 from X=r7c6. This would give X=4. But the other violet line would simultaneously put 4 in r7c9: two 4s in row 7.</p><p>The two words are therefore 9514 and 7512 respectively. The remaining pair in box 8 then gives r9c5=7, r7c6=4 and, through X, r1c5=4. Thus β=9 and α=4. For the remaining Sudoku finish, start with r7c4 and the top three cells of column 7. Then use the prepared 6/8 pair in r3c3/r9c3. No further line readings are needed.</p></div>
+</details>
+</div></details>
+</section>
+<footer><span data-lang="de">Easy as the ABC Conjecture · Ein Sudoku von Invari</span><span data-lang="en" hidden>Easy as the ABC Conjecture · A Sudoku by Invari</span></footer>
+</main>
+<script>
+document.querySelectorAll('[data-language]').forEach(button => {
+  button.addEventListener('click', () => {
+    const language = button.dataset.language;
+    document.documentElement.lang = language;
+    document.querySelectorAll('[data-lang]').forEach(element => {
+      element.hidden = element.dataset.lang !== language;
+    });
+    document.querySelectorAll('[data-language]').forEach(item => {
+      item.setAttribute('aria-pressed', String(item.dataset.language === language));
+    });
+  });
+});
+document.getElementById('close-hints').addEventListener('click', () => {
+  document.querySelectorAll('.hints details').forEach(detail => { detail.open = false; });
+});
+</script>
+</body>
+</html>
